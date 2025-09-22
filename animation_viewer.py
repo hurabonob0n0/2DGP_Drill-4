@@ -22,6 +22,12 @@ def load_resources():
         {'sheet': load_image('Attack4L.png'), 'frames': 11, 'w': 575, 'h': 445}
     ]
 
+def update():
+    global pause_counter, current_animation, frame_index, repeat_count
+
+    anim_info = animation_data[current_animation]
+    frame_index = (frame_index + 1) % anim_info['frames']
+
 
 def render():
     global current_animation,animation_data
@@ -40,8 +46,11 @@ def render():
     update_canvas()
     delay(0.04)
 
+
+
 load_resources()
 
 while(True):
+    update()
     render()
 
