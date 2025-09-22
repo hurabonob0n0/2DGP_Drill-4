@@ -25,9 +25,20 @@ def load_resources():
 def update():
     global pause_counter, current_animation, frame_index, repeat_count
 
-    anim_info = animation_data[current_animation]
-    frame_index = (frame_index + 1) % anim_info['frames']
+    if pause_counter > 0:
+        pause_counter -= 1
+        if pause_counter == 0:
+            current_animation = (current_animation + 1) % len(animation_data)
+            frame_index = 0
+            repeat_count = 0
+    else:
+        anim_info = animation_data[current_animation]
+        frame_index = (frame_index + 1) % anim_info['frames']
 
+        if frame_index == 0:
+            repeat_count += 1
+            if repeat_count >= MAX_REPEATS:
+                pause_counter = PAUSE_FRAMES
 
 def render():
     global current_animation,animation_data
